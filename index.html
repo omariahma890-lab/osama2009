@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ منصة إنجاز دوسيات الإنجليزي المتقدم ⚡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root[data-theme="dark"] {
+            --bg-grad: linear-gradient(135deg, #0f0c20, #060814, #130a1e);
+            --card-bg: rgba(22, 27, 46, 0.75);
+            --card-border: rgba(0, 242, 254, 0.2);
+            --text-main: #ffffff;
+            --text-sub: #a0aec0;
+            --accent-glow: #00f2fe;
+            --accent-grad: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            --accent-green: #00e676;
+            --input-bg: rgba(10, 14, 29, 0.8);
+            --shadow-color: rgba(0, 242, 254, 0.15);
+            --modal-bg: #1a1d2d;
+        }
+
+        :root[data-theme="light"] {
+            --bg-grad: linear-gradient(135deg, #eef2f3, #e4e7eb, #dbe2ef);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(59, 130, 246, 0.3);
+            --text-main: #1a202c;
+            --text-sub: #4a5568;
+            --accent-glow: #3b82f6;
+            --accent-grad: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+            --accent-green: #10b981;
+            --input-bg: #f1f5f9;
+            --shadow-color: rgba(59, 130, 246, 0.15);
+            --modal-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background 0.4s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-grad);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-main);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 15px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .theme-toggle-btn, .auth-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 800;
+            font-family: 'Cairo';
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        .theme-toggle-btn:hover, .auth-btn:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-glow);
+        }
+
+        .admin-badge {
+            background: rgba(0, 230, 118, 0.15);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0 0 40px 0;
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px var(--accent-glow));
+        }
+
+        .dossier-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dossier-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; width: 100%; height: 4px;
+            background: var(--accent-grad);
+        }
+
+        .dossier-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .dossier-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 0;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .status-badge {
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .status-in-progress { background: rgba(255, 152, 0, 0.2); color: #ff9800; border: 1px solid #ff9800; }
+        .status-completed { background: rgba(0, 230, 118, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); }
+
+        .inputs-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        .input-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-box label {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .input-box input {
+            background: var(--input-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--text-main);
+            font-family: 'Cairo';
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .input-box input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-sub);
+        }
+
+        .progress-wrapper {
+            background: var(--input-bg);
+            border-radius: 50px;
+            height: 22px;
+            width: 100%;
+            overflow: hidden;
+            padding: 3px;
+            border: 1px solid var(--card-border);
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-grad);
+            border-radius: 50px;
+            width: 0%;
+            transition: width 0.6s ease;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .btn {
+            background: var(--accent-grad);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-family: 'Cairo';
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+
+        .btn-view { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+        .btn-download { background: linear-gradient(90deg, #10b981, #059669); }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .upload-section {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 16px;
+            background: rgba(0, 230, 118, 0.05);
+            border: 2px dashed var(--accent-green);
+            display: none;
+        }
+
+        .upload-section.active { display: block; }
+
+        .admin-controls { display: none; }
+        .admin-mode .admin-controls { display: block; }
+        .admin-mode .admin-inline { display: inline-flex; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-card {
+            background: var(--modal-bg);
+            border: 2px solid var(--accent-glow);
+            border-radius: 24px;
+            padding: 35px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon { font-size: 3.5rem; margin-bottom: 15px; }
+        .modal-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+        .modal-text { font-size: 1rem; color: var(--text-sub); margin-bottom: 25px; line-height: 1.6; }
+
+        .auth-form-dialog {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .auth-form-dialog input {
+            background: var(--input-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--text-main);
+            font-family: 'Cairo';
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .loading-banner {
+            text-align: center;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px dashed var(--accent-glow);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app-container">
+        <div class="top-bar">
+            <div class="nav-actions">
+                <button class="auth-btn" id="login-nav-btn" onclick="openLoginModal()">🔑 دخول المشرف</button>
+                <button class="auth-btn" id="logout-nav-btn" onclick="logoutAdmin()" style="display: none;">🚪 خروج المشرف</button>
+                <span class="admin-badge" id="admin-indicator" style="display: none;">وضع التعديل مفعل 🛠️</span>
+            </div>
+            
+            <button class="theme-toggle-btn" onclick="toggleTheme()">
+                <span id="theme-icon">🌙</span> <span id="theme-text">المود الداكن</span>
+            </button>
+        </div>
+
+        <h1>🚀 لوحة إنجاز دوسيات الإنجليزي المتقدم</h1>
+
+        <div id="loading-indicator" class="loading-banner">🔄 جاري المزامنة وجلب البيانات الحية من Google Sheets...</div>
+
+        <div id="cards-container"></div>
+    </div>
+
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-card">
+            <div class="modal-icon">🔐</div>
+            <div class="modal-title">تسجيل دخول المشرف</div>
+            <div class="modal-text">أدخل بيانات الحساب لتتمكن من تعديل عدد الصفحات ورفع الملفات.</div>
+            
+            <div class="auth-form-dialog">
+                <input type="text" id="admin-user" placeholder="اسم المستخدم">
+                <input type="password" id="admin-pass" placeholder="كلمة المرور">
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button class="btn" onclick="loginAdmin()">تأكيد الدخول 🚀</button>
+                <button class="btn" style="background: #4a5568;" onclick="closeLoginModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="not-ready-modal">
+        <div class="modal-card">
+            <div class="modal-icon">⏳</div>
+            <div class="modal-title">الدوسية غير جاهزة بعد!</div>
+            <div class="modal-text">نحن نعمل على إنجاز هذه الدوسية حالياً، وسوف تتأمن وتتاح للعرض والتحميل فور الانتهاء من العمل عليها بنسبة 100%.</div>
+            <button class="btn" onclick="closeNotReadyModal()">حسناً، فهمت 👍</button>
+        </div>
+    </div>
+
+    <script>
+        // رابط Google Script الجديد المربوط بجدول الصفحات
+        const PAGES_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzMCZ_Ekwcu_WieCZDDDwcImaTXleaccf7oXsjZVsOrcZ745LAmbG3edEbI3AzmAirE/exec";
+
+        let isAdmin = false;
+        let remoteFiles = {};
+
+        const units = [
+            "Unit 1: Information Technology",
+            "Unit 2: Health and Fitness",
+            "Unit 3: Medical Advances",
+            "Unit 4: Success Achievements",
+            "Unit 5: The Arts and Literature",
+            "Unit 6: Education and Learning",
+            "Unit 7: Lifelong Learning",
+            "Unit 8: Language and Communication",
+            "Unit 9: World Business",
+            "Unit 10: Career Paths"
+        ];
+
+        const container = document.getElementById('cards-container');
+        
+        units.forEach((unitName, index) => {
+            const id = index + 1;
+            const cardHTML = `
+                <div class="dossier-card">
+                    <div class="dossier-header">
+                        <h2 class="dossier-title">📘 Advanced English - ${unitName}</h2>
+                        <span class="status-badge status-in-progress" id="status-${id}">قيد التطوير 🔥</span>
+                    </div>
+
+                    <div class="inputs-group">
+                        <div class="input-box">
+                            <label>الصفحات الجاهزة:</label>
+                            <input type="number" id="completed-${id}" value="0" min="0" disabled>
+                        </div>
+                        <div class="input-box">
+                            <label>إجمالي الصفحات:</label>
+                            <input type="number" id="total-${id}" value="50" min="1" disabled>
+                        </div>
+                        <button class="btn admin-controls admin-inline" id="save-btn-${id}" onclick="updateProgress(${id})">تحديث وحفظ 💾</button>
+                    </div>
+
+                    <div class="progress-info">
+                        <span>نسبة الإنجاز:</span>
+                        <span id="percent-text-${id}">0%</span>
+                    </div>
+
+                    <div class="progress-wrapper">
+                        <div class="progress-bar" id="bar-${id}"></div>
+                    </div>
+
+                    <div class="card-actions">
+                        <button class="btn btn-view" onclick="handleFileAction(${id}, 'view')">👁️ إظهار الملف</button>
+                        <button class="btn btn-download" onclick="handleFileAction(${id}, 'download')">📥 تحميل الملف</button>
+                    </div>
+
+                    <div class="upload-section admin-controls" id="upload-sec-${id}">
+                        <p style="margin:0 0 10px 0; font-weight:bold;">🏆 تم إنجاز الوحدة، ضع رابط الملف النهائي (Google Drive / Direct PDF):</p>
+                        <input type="text" id="external-link-${id}" placeholder="ضع رابط Drive المباشر هنا..." style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--card-border); background:var(--input-bg); color:var(--text-main);">
+                    </div>
+                </div>
+            `;
+            container.innerHTML += cardHTML;
+        });
+
+        function openLoginModal() { document.getElementById('login-modal').classList.add('active'); }
+        function closeLoginModal() { document.getElementById('login-modal').classList.remove('active'); }
+        function closeNotReadyModal() { document.getElementById('not-ready-modal').classList.remove('active'); }
+
+        function loginAdmin() {
+            const user = document.getElementById('admin-user').value.trim();
+            const pass = document.getElementById('admin-pass').value.trim();
+
+            if (user === "ahmad2008" && pass === "2001664166") {
+                isAdmin = true;
+                localStorage.setItem("is_admin", "true");
+                applyAdminState();
+                closeLoginModal();
+                alert("أهلاً بك يا مشرف! تم تفعيل صلاحية التحكم وإجراء التعديلات المباشرة.");
+            } else {
+                alert("بيانات الدخول غير صحيحة!");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            localStorage.removeItem("is_admin");
+            applyAdminState();
+            alert("تم إغلاق وضع المشرف.");
+        }
+
+        function applyAdminState() {
+            const body = document.getElementById('app-container');
+            if (isAdmin) {
+                body.classList.add('admin-mode');
+                document.getElementById('login-nav-btn').style.display = 'none';
+                document.getElementById('logout-nav-btn').style.display = 'flex';
+                document.getElementById('admin-indicator').style.display = 'inline-block';
+            } else {
+                body.classList.remove('admin-mode');
+                document.getElementById('login-nav-btn').style.display = 'flex';
+                document.getElementById('logout-nav-btn').style.display = 'none';
+                document.getElementById('admin-indicator').style.display = 'none';
+            }
+
+            for(let i = 1; i <= 10; i++) {
+                document.getElementById(`completed-${i}`).disabled = !isAdmin;
+                document.getElementById(`total-${i}`).disabled = !isAdmin;
+            }
+        }
+
+        function handleFileAction(id, action) {
+            let completed = parseInt(document.getElementById(`completed-${id}`).value) || 0;
+            let total = parseInt(document.getElementById(`total-${id}`).value) || 1;
+            let percentage = Math.round((completed / total) * 100);
+
+            if (percentage < 100) {
+                document.getElementById('not-ready-modal').classList.add('active');
+                return;
+            }
+
+            let fileUrl = remoteFiles[id] || document.getElementById(`external-link-${id}`).value.trim();
+
+            if (!fileUrl || fileUrl === "لا يوجد رابط") {
+                alert("الدوسية مكتملة، ولكن المشرف لم يقم بإضافة رابط الملف حتى الآن!");
+                return;
+            }
+
+            window.open(fileUrl, '_blank');
+        }
+
+        async function fetchLiveDataFromSheets() {
+            try {
+                const response = await fetch(PAGES_SHEETS_URL);
+                const data = await response.json();
+
+                if (Array.isArray(data)) {
+                    data.forEach(item => {
+                        let index = units.indexOf(item.unit);
+                        if (index !== -1) {
+                            let id = index + 1;
+                            document.getElementById(`completed-${id}`).value = item.completed;
+                            document.getElementById(`total-${id}`).value = item.total;
+                            document.getElementById(`external-link-${id}`).value = item.fileUrl === "لا يوجد رابط" ? "" : item.fileUrl;
+                            remoteFiles[id] = item.fileUrl;
+
+                            let percentage = Math.round((item.completed / item.total) * 100);
+                            syncUI(id, item.completed, item.total, percentage);
+                        }
+                    });
+                }
+
+                document.getElementById('loading-indicator').style.display = 'none';
+            } catch (e) {
+                document.getElementById('loading-indicator').innerText = "⚡ يمكنك الآن استخدام اللوحة مباشرة.";
+            }
+        }
+
+        async function updateProgress(id) {
+            if (!isAdmin) return;
+
+            let completed = parseInt(document.getElementById(`completed-${id}`).value) || 0;
+            let total = parseInt(document.getElementById(`total-${id}`).value) || 1;
+
+            if (completed > total) {
+                alert("الصفحات المنجزة لا يمكن أن تكون أكثر من الإجمالي!");
+                return;
+            }
+
+            let percentage = Math.round((completed / total) * 100);
+            let extLink = document.getElementById(`external-link-${id}`).value.trim() || "لا يوجد رابط";
+
+            syncUI(id, completed, total, percentage);
+            remoteFiles[id] = extLink;
+
+            let saveBtn = document.getElementById(`save-btn-${id}`);
+            saveBtn.innerText = "جاري الحفظ بالسيرفر... ⏳";
+
+            try {
+                await fetch(PAGES_SHEETS_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        unit: units[id-1],
+                        completed: completed,
+                        total: total,
+                        percentage: percentage + "%",
+                        fileUrl: extLink
+                    })
+                });
+
+                saveBtn.innerText = "تم الحفظ بنجاح! ✔️";
+                setTimeout(() => saveBtn.innerText = "تحديث وحفظ 💾", 2000);
+            } catch (error) {
+                alert("حدث خطأ أثناء حفظ التعديلات بالسيرفر!");
+                saveBtn.innerText = "تحديث وحفظ 💾";
+            }
+        }
+
+        function syncUI(id, completed, total, percentage) {
+            let bar = document.getElementById(`bar-${id}`);
+            let percentText = document.getElementById(`percent-text-${id}`);
+            let statusBadge = document.getElementById(`status-${id}`);
+            let uploadSec = document.getElementById(`upload-sec-${id}`);
+
+            bar.style.width = percentage + "%";
+            percentText.innerText = `${percentage}% (${completed} من ${total} صفحة)`;
+
+            if (percentage === 100) {
+                bar.style.background = "linear-gradient(90deg, #10b981, #00e676)";
+                statusBadge.innerText = "جاهز للنشر 🚀";
+                statusBadge.className = "status-badge status-completed";
+                uploadSec.classList.add("active");
+            } else {
+                bar.style.background = "var(--accent-grad)";
+                statusBadge.innerText = "قيد التطوير 🔥";
+                statusBadge.className = "status-badge status-in-progress";
+                uploadSec.classList.remove("active");
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            document.getElementById('theme-icon').innerText = newTheme === 'dark' ? '🌙' : '☀️';
+            document.getElementById('theme-text').innerText = newTheme === 'dark' ? 'المود الداكن' : 'المود الفاتح';
+            localStorage.setItem('theme', newTheme);
+        }
+
+        window.onload = function() {
+            isAdmin = localStorage.getItem("is_admin") === "true";
+            applyAdminState();
+            fetchLiveDataFromSheets();
+        };
+    </script>
+</body>
+</html>
