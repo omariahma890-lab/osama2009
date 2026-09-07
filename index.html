@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> دوسيات أ.اسامة فودة</title>
+    <title>]دوسيات أ.اسامة فودة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
@@ -127,7 +127,6 @@
             font-weight: 600;
         }
 
-        /* تصميم البطاقة المبسط والخفيف */
         .card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -204,7 +203,6 @@
             text-align: left;
         }
 
-        /* الجزء القابل للطي والمخفي */
         .card-details {
             max-height: 0;
             overflow: hidden;
@@ -321,7 +319,6 @@
             display: inline-flex;
         }
 
-        /* النوافذ المنبثقة */
         .modal-bg {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -383,7 +380,6 @@
             text-align: center;
         }
 
-        /* شريط عداد الثواني لترحيب المشرف */
         .welcome-timer-bar {
             height: 4px;
             background-color: var(--accent-green);
@@ -463,6 +459,20 @@
         </div>
     </div>
 
+    <!-- نافذة اعتذار وتنبيه بخصوص التعديلات (خاص بالوحدة الأولى) -->
+    <div class="modal-bg" id="apology-modal">
+        <div class="modal-body">
+            <div style="font-size: 2.5rem; margin-bottom: 10px;">💡</div>
+            <div class="modal-title" style="color: var(--accent-orange);">تنويه واعتذار </div>
+            <div class="modal-desc">
+                نعتذر بشدة عن أي أخطاء مطبعية ظهرت في النسخة السابقة من هذه الدوسية. 
+                <br><br>
+                <b>تمت مراجعة الملف بالكامل وتصحيح كافة الأخطاء.</b> يمكنك الآن متابعة دراستك بالنسخة المحدثة والدقيقة. نعدكم دائماً بالأفضل!
+            </div>
+            <button class="btn-action btn-primary" id="continue-file-btn">متابعة إلى الملف 🚀</button>
+        </div>
+    </div>
+
     <script>
         const PAGES_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzMCZ_Ekwcu_WieCZDDDwcImaTXleaccf7oXsjZVsOrcZ745LAmbG3edEbI3AzmAirE/exec";
 
@@ -537,6 +547,7 @@
         function openLoginModal() { document.getElementById('login-modal').classList.add('active'); }
         function closeLoginModal() { document.getElementById('login-modal').classList.remove('active'); }
         function closeNotReadyModal() { document.getElementById('not-ready-modal').classList.remove('active'); }
+        function closeApologyModal() { document.getElementById('apology-modal').classList.remove('active'); }
 
         function loginAdmin() {
             const user = document.getElementById('admin-user').value.trim();
@@ -548,7 +559,6 @@
                 applyAdminState();
                 closeLoginModal();
 
-                // عرض نافذة الترحيب بالمشرف لمدة 5 ثوانٍ
                 const welcomeModal = document.getElementById('welcome-modal');
                 welcomeModal.classList.add('active');
 
@@ -607,19 +617,33 @@
                 return;
             }
 
-            if (action === 'view') {
-                window.open(fileUrl, '_blank');
-            } else if (action === 'download') {
-                let downloadUrl = fileUrl;
-
-                if (fileUrl.includes("drive.google.com")) {
-                    let matches = fileUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
-                    if (matches && matches[1]) {
-                        downloadUrl = `https://drive.google.com/uc?export=download&id=${matches[1]}`;
+            const executeAction = () => {
+                if (action === 'view') {
+                    window.open(fileUrl, '_blank');
+                } else if (action === 'download') {
+                    let downloadUrl = fileUrl;
+                    if (fileUrl.includes("drive.google.com")) {
+                        let matches = fileUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                        if (matches && matches[1]) {
+                            downloadUrl = `https://drive.google.com/uc?export=download&id=${matches[1]}`;
+                        }
                     }
+                    window.location.href = downloadUrl;
                 }
+            };
 
-                window.location.href = downloadUrl;
+            if (id === 1) {
+                const apologyModal = document.getElementById('apology-modal');
+                const continueBtn = document.getElementById('continue-file-btn');
+
+                apologyModal.classList.add('active');
+
+                continueBtn.onclick = function() {
+                    apologyModal.classList.remove('active');
+                    executeAction();
+                };
+            } else {
+                executeAction();
             }
         }
 
