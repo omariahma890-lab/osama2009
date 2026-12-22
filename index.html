@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>]دوسيات أ.اسامة فودة</title>
+    <title>دوسيات أ. أسامة فودة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
@@ -19,6 +19,7 @@
             --accent-orange: #f59e0b;
             --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.3);
             --modal-bg: #1d2232;
+            --cover-overlay: linear-gradient(180deg, rgba(15, 17, 26, 0.36) 0%, rgba(15, 17, 26, 0.56) 100%);
         }
 
         :root[data-theme="light"] {
@@ -33,6 +34,7 @@
             --accent-orange: #d97706;
             --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
             --modal-bg: #ffffff;
+            --cover-overlay: linear-gradient(180deg, rgba(15, 23, 42, 0.32) 0%, rgba(15, 23, 42, 0.52) 100%);
         }
 
         * {
@@ -51,6 +53,117 @@
             justify-content: center;
         }
 
+        body.update-locked {
+            overflow: hidden;
+        }
+
+        body.update-locked #app-container {
+            filter: blur(8px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* شاشة التحديث الإجباري الكاملة */
+        .force-update-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(10, 13, 22, 0.96);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .force-update-gate.active {
+            display: flex;
+        }
+
+        .force-update-box {
+            width: 100%;
+            max-width: 430px;
+            background-color: var(--modal-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .force-update-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .force-update-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .force-update-desc {
+            font-size: 0.92rem;
+            color: var(--text-sub);
+            line-height: 1.65;
+            margin-bottom: 22px;
+        }
+
+        .force-progress-wrap {
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        .force-progress-wrap.active {
+            display: block;
+        }
+
+        .force-progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .force-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            transition: width 0.25s ease;
+        }
+
+        .force-progress-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+
+        .btn-force-update {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 12px;
+            border: none;
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            font-family: 'Cairo';
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-force-update:hover:not(:disabled) {
+            filter: brightness(1.08);
+        }
+
+        .btn-force-update:disabled {
+            opacity: 0.75;
+            cursor: not-allowed;
+        }
+
         .container {
             width: 100%;
             max-width: 800px;
@@ -63,6 +176,8 @@
             margin-bottom: 25px;
             padding-bottom: 15px;
             border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .main-title {
@@ -82,6 +197,7 @@
             display: flex;
             gap: 10px;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .btn-ui {
@@ -128,6 +244,7 @@
         }
 
         .card {
+            position: relative;
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 14px;
@@ -136,6 +253,50 @@
             box-shadow: var(--shadow-soft);
             cursor: pointer;
             user-select: none;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--cover-overlay);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            z-index: 0;
+        }
+
+        .card.open.has-cover {
+            background-image: var(--cover-url);
+            border-color: var(--accent-blue);
+            filter: contrast(1.06) saturate(1.08);
+        }
+
+        .card.open.has-cover::before {
+            opacity: 1;
+        }
+
+        .card.open.has-cover .card-title,
+        .card.open.has-cover .expand-icon,
+        .card.open.has-cover .percent-text,
+        .card.open.has-cover .field-box label {
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+        }
+
+        .card.open.has-cover .progress-track {
+            background-color: rgba(15, 17, 26, 0.65);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .card-summary,
+        .card-details {
+            position: relative;
+            z-index: 1;
         }
 
         .card:hover {
@@ -206,15 +367,15 @@
         .card-details {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s ease, margin-top 0.3s ease, padding-top 0.3s ease;
+            transition: max-height 0.45s ease, margin-top 0.3s ease, padding-top 0.3s ease;
             border-top: 0px solid transparent;
         }
 
         .card.open .card-details {
-            max-height: 500px;
+            max-height: 600px;
             margin-top: 15px;
             padding-top: 15px;
-            border-top: 1px solid var(--border-color);
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         .stats-grid {
@@ -238,11 +399,11 @@
         }
 
         .field-box input {
-            background-color: var(--bg-input);
-            border: 1px solid var(--border-color);
+            background-color: rgba(17, 20, 32, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 8px;
             padding: 7px;
-            color: var(--text-main);
+            color: #ffffff;
             font-family: 'Cairo';
             font-weight: 700;
             text-align: center;
@@ -250,7 +411,7 @@
         }
 
         .field-box input:disabled {
-            opacity: 0.7;
+            opacity: 0.85;
             cursor: not-allowed;
         }
 
@@ -271,6 +432,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
         }
 
         .btn-primary {
@@ -298,25 +460,21 @@
             margin-top: 12px;
             padding: 10px;
             border-radius: 8px;
-            background-color: var(--bg-input);
-            border: 1px dashed var(--border-color);
+            background-color: rgba(17, 20, 32, 0.84);
+            border: 1px dashed rgba(255, 255, 255, 0.3);
             display: none;
-        }
-
-        .admin-upload-box.active {
-            display: block;
         }
 
         .admin-only {
-            display: none;
+            display: none !important;
         }
 
         .admin-mode .admin-only {
-            display: block;
+            display: block !important;
         }
 
         .admin-mode .admin-only-inline {
-            display: inline-flex;
+            display: inline-flex !important;
         }
 
         .modal-bg {
@@ -397,12 +555,34 @@
 </head>
 <body>
 
+    <!-- بوابة التحديث الإجباري (تظهر مرة واحدة فقط على الجهاز قبل فتح الموقع) -->
+    <div class="force-update-gate" id="force-update-gate" aria-modal="true" role="dialog">
+        <div class="force-update-box">
+            <div class="force-update-icon">🚀</div>
+            <div class="force-update-title">تحديث مطلوب للمنصة</div>
+            <div class="force-update-desc" id="force-update-desc">
+                يرجى إتمام التحديث أولاً لتحميل أحدث البيانات والصور، وبعدها سيفتح الموقع بشكل طبيعي.
+            </div>
+
+            <div class="force-progress-wrap" id="force-progress-wrap">
+                <div class="force-progress-track">
+                    <div class="force-progress-fill" id="force-progress-fill"></div>
+                </div>
+                <div class="force-progress-label" id="force-progress-label">0%</div>
+            </div>
+
+            <button class="btn-force-update" id="btn-force-update" onclick="runMandatoryUpdate()">
+                🔄 تحديث الموقع الآن
+            </button>
+        </div>
+    </div>
+
     <div class="container" id="app-container">
         
         <div class="header-bar">
             <div>
                 <h1 class="main-title">منصة متابعة دوسيات الإنجليزي</h1>
-                <div class="sub-title">المستوى المتقدم - انقر على الدوسية لعرض خيارات التحميل والمعاينة</div>
+                <div class="sub-title">المستوى المتقدم - انقر على الدوسية لعرض الغلاف وخيارات التحميل والمعاينة</div>
             </div>
 
             <div class="actions-bar">
@@ -425,7 +605,7 @@
     <div class="modal-bg" id="login-modal">
         <div class="modal-body">
             <div class="modal-title">تسجيل دخول المشرف</div>
-            <div class="modal-desc">أدخل بيانات الحساب لتتمكن من التعديل على عدد الصفحات ورفع الرابط.</div>
+            <div class="modal-desc">أدخل بيانات الحساب لتتمكن من التعديل على عدد الصفحات ورفع الروابط.</div>
             
             <div class="form-inputs">
                 <input type="text" id="admin-user" placeholder="اسم المستخدم">
@@ -439,12 +619,12 @@
         </div>
     </div>
 
-    <!-- نافذة ترحيب المشرف المخصصة (تختفي بعد 5 ثوان) -->
+    <!-- نافذة ترحيب المشرف -->
     <div class="modal-bg" id="welcome-modal">
         <div class="modal-body">
             <div style="font-size: 2.5rem; margin-bottom: 10px;">👑</div>
             <div class="modal-title" style="color: var(--accent-green);">أهلاً بك يا مشرفنا العزيز!</div>
-            <div class="modal-desc">تم تسجيل دخولك بنجاح. يمكنك الآن التعديل على عدد الصفحات ووضع روابط التحميل المباشرة.</div>
+            <div class="modal-desc">تم تسجيل دخولك بنجاح. يمكنك الآن التعديل على عدد الصفحات وروابط الملفات والغلاف.</div>
             <div class="welcome-timer-bar"></div>
         </div>
     </div>
@@ -463,7 +643,7 @@
     <div class="modal-bg" id="apology-modal">
         <div class="modal-body">
             <div style="font-size: 2.5rem; margin-bottom: 10px;">💡</div>
-            <div class="modal-title" style="color: var(--accent-orange);">تنويه واعتذار </div>
+            <div class="modal-title" style="color: var(--accent-orange);">تنويه واعتذار</div>
             <div class="modal-desc">
                 نعتذر بشدة عن أي أخطاء مطبعية ظهرت في النسخة السابقة من هذه الدوسية. 
                 <br><br>
@@ -474,10 +654,13 @@
     </div>
 
     <script>
-        const PAGES_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzMCZ_Ekwcu_WieCZDDDwcImaTXleaccf7oXsjZVsOrcZ745LAmbG3edEbI3AzmAirE/exec";
+        const PAGES_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyyXq1Jq8aZx_xsdgYrQ497H5-ACjRC7YhvLNp8fKlgAxxCNV4eX7UwqvmCudPM7Kvy/exec";
+        const MANDATORY_UPDATE_KEY = "mandatory_site_update_done_v1";
+        const UPDATE_JUST_COMPLETED_PARAM = "updated";
 
         let isAdmin = false;
         let remoteFiles = {};
+        let remoteCovers = {};
 
         const units = [
             "Unit 1: Information Technology",
@@ -530,14 +713,104 @@
                         </div>
 
                         <div class="admin-upload-box admin-only" id="upload-sec-${id}" onclick="event.stopPropagation();">
-                            <label style="font-size:0.78rem; font-weight:bold; display:block; margin-bottom:6px;">رابط Google Drive المباشر:</label>
-                            <input type="text" id="external-link-${id}" placeholder="https://drive.google.com/file/d/..." style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-body); color:var(--text-main);">
+                            <label style="font-size:0.78rem; font-weight:bold; display:block; margin-bottom:6px;">رابط Google Drive المباشر (الملف):</label>
+                            <input type="text" id="external-link-${id}" placeholder="https://drive.google.com/file/d/..." style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-body); color:var(--text-main); margin-bottom:10px;">
+                            
+                            <label style="font-size:0.78rem; font-weight:bold; display:block; margin-bottom:6px;">رابط الغلاف (العمود G في Google Sheets):</label>
+                            <input type="text" id="cover-link-${id}" placeholder="https://example.com/cover.jpg" oninput="applyCardCover(${id}, this.value)" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-body); color:var(--text-main);">
                         </div>
                     </div>
                 </div>
             `;
             container.innerHTML += cardHTML;
         });
+
+        function setForceProgress(pct, labelText) {
+            const wrap = document.getElementById("force-progress-wrap");
+            const fill = document.getElementById("force-progress-fill");
+            const label = document.getElementById("force-progress-label");
+            if (wrap) wrap.classList.add("active");
+            if (fill) fill.style.width = `${pct}%`;
+            if (label) label.textContent = labelText || `${pct}%`;
+        }
+
+        function checkMandatoryUpdateGate() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get(UPDATE_JUST_COMPLETED_PARAM) === "1") {
+                localStorage.setItem(MANDATORY_UPDATE_KEY, "true");
+                params.delete(UPDATE_JUST_COMPLETED_PARAM);
+                params.delete("v");
+                const cleanUrl = `${window.location.pathname}${params.toString() ? "?" + params.toString() : ""}`;
+                window.history.replaceState({}, "", cleanUrl);
+            }
+
+            const alreadyDone = localStorage.getItem(MANDATORY_UPDATE_KEY) === "true";
+            const gate = document.getElementById("force-update-gate");
+
+            if (!isAdmin && !alreadyDone && gate) {
+                document.body.classList.add("update-locked");
+                gate.classList.add("active");
+            } else {
+                document.body.classList.remove("update-locked");
+                if (gate) gate.classList.remove("active");
+            }
+        }
+
+        async function runMandatoryUpdate() {
+            const btn = document.getElementById("btn-force-update");
+            const desc = document.getElementById("force-update-desc");
+            if (btn) btn.disabled = true;
+            if (desc) desc.textContent = "جاري تنظيف الملفات المؤقتة ومزامنة أحدث البيانات...";
+
+            setForceProgress(25, "25% - مسح الكاش المؤقت...");
+
+            try {
+                if ("caches" in window) {
+                    const keys = await caches.keys();
+                    await Promise.all(keys.map(k => caches.delete(k)));
+                }
+                if ("serviceWorker" in navigator) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map(r => r.update()));
+                }
+            } catch (_) {}
+
+            setForceProgress(60, "60% - جلب البيانات من Google Sheets...");
+            await fetchLiveDataFromSheets(true);
+
+            setForceProgress(90, "90% - تجهيز النسخة المحدثة...");
+            localStorage.setItem(MANDATORY_UPDATE_KEY, "true");
+
+            await new Promise(resolve => setTimeout(resolve, 450));
+            setForceProgress(100, "100% - اكتمل التحديث، جاري فتح الموقع...");
+
+            const url = new URL(window.location.href);
+            url.searchParams.set(UPDATE_JUST_COMPLETED_PARAM, "1");
+            url.searchParams.set("v", Date.now().toString());
+            window.location.replace(url.toString());
+        }
+
+        function normalizeImageUrl(url) {
+            const clean = (url || "").trim();
+            if (!clean || clean === "لا يوجد رابط") return "";
+            const driveMatch = clean.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (clean.includes("drive.google.com") && driveMatch && driveMatch[1]) {
+                return `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+            }
+            return clean;
+        }
+
+        function applyCardCover(id, rawUrl) {
+            const card = document.getElementById(`card-${id}`);
+            const normalized = normalizeImageUrl(rawUrl);
+            if (normalized) {
+                card.style.setProperty("--cover-url", `url("${normalized}")`);
+                card.classList.add("has-cover");
+            } else {
+                card.style.removeProperty("--cover-url");
+                card.classList.remove("has-cover");
+            }
+        }
 
         function toggleCard(id, e) {
             const card = document.getElementById(`card-${id}`);
@@ -556,6 +829,7 @@
             if (user === "ahmad2008" && pass === "2001664166") {
                 isAdmin = true;
                 localStorage.setItem("is_admin", "true");
+                checkMandatoryUpdateGate();
                 applyAdminState();
                 closeLoginModal();
 
@@ -565,7 +839,6 @@
                 setTimeout(() => {
                     welcomeModal.classList.remove('active');
                 }, 5000);
-
             } else {
                 alert("بيانات الدخول غير صحيحة!");
             }
@@ -592,14 +865,16 @@
                 document.getElementById('admin-indicator').style.display = 'none';
             }
 
-            for(let i = 1; i <= 10; i++) {
+            for (let i = 1; i <= 10; i++) {
                 document.getElementById(`completed-${i}`).disabled = !isAdmin;
                 document.getElementById(`total-${i}`).disabled = !isAdmin;
+                const uploadSec = document.getElementById(`upload-sec-${i}`);
+                uploadSec.classList.toggle("active", isAdmin);
             }
         }
 
         function handleFileAction(id, action, e) {
-            if(e) e.stopPropagation();
+            if (e) e.stopPropagation();
 
             let completed = parseInt(document.getElementById(`completed-${id}`).value) || 0;
             let total = parseInt(document.getElementById(`total-${id}`).value) || 1;
@@ -647,23 +922,36 @@
             }
         }
 
-        async function fetchLiveDataFromSheets() {
+        async function fetchLiveDataFromSheets(bustCache = false) {
             try {
-                const response = await fetch(PAGES_SHEETS_URL);
+                const fetchUrl = bustCache
+                    ? `${PAGES_SHEETS_URL}?t=${Date.now()}`
+                    : PAGES_SHEETS_URL;
+                const response = await fetch(fetchUrl, { cache: "no-store" });
                 const data = await response.json();
 
                 if (Array.isArray(data)) {
                     data.forEach(item => {
-                        let index = units.indexOf(item.unit);
+                        const unitName = String(item.unit || "").trim();
+                        let index = units.indexOf(unitName);
                         if (index !== -1) {
                             let id = index + 1;
-                            document.getElementById(`completed-${id}`).value = item.completed;
-                            document.getElementById(`total-${id}`).value = item.total;
-                            document.getElementById(`external-link-${id}`).value = item.fileUrl === "لا يوجد رابط" ? "" : item.fileUrl;
-                            remoteFiles[id] = item.fileUrl;
+                            const completed = Number(item.completed) || 0;
+                            const total = Number(item.total) || 50;
+                            const fileUrl = item.fileUrl || "لا يوجد رابط";
+                            const coverUrl = item.coverUrl || "";
 
-                            let percentage = Math.round((item.completed / item.total) * 100);
-                            syncUI(id, item.completed, item.total, percentage);
+                            document.getElementById(`completed-${id}`).value = completed;
+                            document.getElementById(`total-${id}`).value = total;
+                            document.getElementById(`external-link-${id}`).value = fileUrl === "لا يوجد رابط" ? "" : fileUrl;
+                            document.getElementById(`cover-link-${id}`).value = coverUrl;
+
+                            remoteFiles[id] = fileUrl;
+                            remoteCovers[id] = coverUrl;
+                            applyCardCover(id, coverUrl);
+
+                            let percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+                            syncUI(id, completed, total, percentage);
                         }
                     });
                 }
@@ -675,7 +963,7 @@
         }
 
         async function updateProgress(id, e) {
-            if(e) e.stopPropagation();
+            if (e) e.stopPropagation();
             if (!isAdmin) return;
 
             let completed = parseInt(document.getElementById(`completed-${id}`).value) || 0;
@@ -688,9 +976,12 @@
 
             let percentage = Math.round((completed / total) * 100);
             let extLink = document.getElementById(`external-link-${id}`).value.trim() || "لا يوجد رابط";
+            let coverUrl = document.getElementById(`cover-link-${id}`).value.trim();
 
             syncUI(id, completed, total, percentage);
             remoteFiles[id] = extLink;
+            remoteCovers[id] = coverUrl;
+            applyCardCover(id, coverUrl);
 
             let saveBtn = document.getElementById(`save-btn-${id}`);
             saveBtn.innerText = "جاري الحفظ... ⏳";
@@ -701,11 +992,12 @@
                     mode: "no-cors",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        unit: units[id-1],
+                        unit: units[id - 1],
                         completed: completed,
                         total: total,
                         percentage: percentage + "%",
-                        fileUrl: extLink
+                        fileUrl: extLink,
+                        coverUrl: coverUrl
                     })
                 });
 
@@ -727,27 +1019,33 @@
 
             if (percentage === 100) {
                 bar.style.backgroundColor = "var(--accent-green)";
-                uploadSec.classList.add("active");
             } else {
                 bar.style.backgroundColor = "var(--accent-blue)";
-                uploadSec.classList.remove("active");
             }
+            uploadSec.classList.toggle("active", isAdmin);
+        }
+
+        function setTheme(theme) {
+            const html = document.documentElement;
+            const validTheme = theme === 'light' ? 'light' : 'dark';
+            html.setAttribute('data-theme', validTheme);
+            document.getElementById('theme-icon').innerText = validTheme === 'dark' ? '🌙' : '☀️';
+            document.getElementById('theme-text').innerText = validTheme === 'dark' ? 'الداكن' : 'الفاتح';
+            localStorage.setItem('theme', validTheme);
         }
 
         function toggleTheme() {
-            const html = document.documentElement;
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', newTheme);
-            document.getElementById('theme-icon').innerText = newTheme === 'dark' ? '🌙' : '☀️';
-            document.getElementById('theme-text').innerText = newTheme === 'dark' ? 'الداكن' : 'الفاتح';
-            localStorage.setItem('theme', newTheme);
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
         }
 
         window.onload = function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            setTheme(savedTheme);
             isAdmin = localStorage.getItem("is_admin") === "true";
+            checkMandatoryUpdateGate();
             applyAdminState();
-            fetchLiveDataFromSheets();
+            fetchLiveDataFromSheets(true);
         };
     </script>
 </body>
